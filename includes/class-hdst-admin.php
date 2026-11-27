@@ -97,8 +97,8 @@ class HDST_Admin
         }
 
         $tracking_number_raw = isset($_POST['hdst_tracking_number']) ? sanitize_text_field(wp_unslash($_POST['hdst_tracking_number'])) : '';
-        // Allowlist: letters, digits, spaces, and hyphens only -- closes off the stored-XSS
-        // class a competing plugin (CVE-2026-3876) left open by not sanitizing this field.
+        // Allowlist: letters, digits, spaces, and hyphens only -- closes off stored XSS
+        // through this field entirely.
         $tracking_number = substr(preg_replace('/[^A-Za-z0-9\- ]/', '', $tracking_number_raw), 0, 64);
 
         $custom_url = isset($_POST['hdst_custom_url']) ? esc_url_raw(wp_unslash($_POST['hdst_custom_url'])) : '';
