@@ -4,7 +4,7 @@
  * Plugin Name: HDWebmobile Shipment Tracking
  * Plugin URI: https://hdwebmobile.com/plugins/hdwebmobile-shipment-tracking/
  * Description: Add a carrier and tracking number to any order and show it to the customer -- on their order page, in a "Your order has shipped" email, with strict output escaping and no bulk-import surface.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: htrxuan - Han Tran
  * Author URI: https://hdwebmobile.com/
  * License: GPLv2 or later
@@ -23,7 +23,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define Constants
-define('HDST_VERSION', '1.0.2');
+define('HDST_VERSION', '1.0.3');
 define('HDST_PLUGIN_FILE', __FILE__);
 define('HDST_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('HDST_PLUGIN_URL', plugin_dir_url(__FILE__));
