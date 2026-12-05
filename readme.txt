@@ -1,8 +1,8 @@
 === HDWebmobile Shipment Tracking ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: woocommerce, shipment tracking, order tracking, shipping, carrier
-Requires at least: 6.9
+Tags: shipment tracking, order tracking, tracking number, carrier, delivery tracking
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.1
@@ -10,7 +10,7 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add a carrier and tracking number to any order and show it to the customer -- no bulk-import surface, strict output escaping.
+Add a carrier and tracking number to any order and show it to the customer in their order emails and My Account, with a link to the carrier.
 
 == Description ==
 
@@ -26,7 +26,7 @@ Security is built in: every tracking field is strictly allowlist-sanitized on sa
 * Strict allowlist sanitization on every field, escaped on every output
 * No bulk-import feature, so there is no CSV-parsing attack surface
 
-= Limitations (please read before installing) =
+= Scope & Limitations =
 * One tracking number per order -- no multi-package/partial-shipment support in this version
 * No bulk CSV import -- a deliberate security tradeoff, not an oversight; see above
 * No live carrier-API status polling ("in transit" / "delivered" webhooks) -- just a link to the carrier's own tracking page
@@ -36,13 +36,27 @@ Security is built in: every tracking field is strictly allowlist-sanitized on sa
 If it helps your site, please consider [leaving an honest review on WordPress.org](https://wordpress.org/support/plugin/hdwebmobile-shipment-tracking/reviews/#new-post) -- it helps other WordPress users find it. Found a problem or have an idea? Please [open a support topic](https://wordpress.org/support/plugin/hdwebmobile-shipment-tracking/) first so it can be fixed.
 
 = Need help with your store? =
-This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum. To find out quickly when an update breaks your checkout, there is also [Store Guardian](https://hdwebmobile.com/plugins/hdwebmobile-store-guardian/), a paid plugin that places a test order every hour.
+This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum.
 
 == Installation ==
 
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-shipment-tracking` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must already be installed and active.
 3. Open any order's edit screen -- the Shipment Tracking section appears automatically, no configuration needed.
+
+== Frequently Asked Questions ==
+
+= Does it work with High-Performance Order Storage (HPOS)? =
+Yes. The plugin declares HPOS compatibility and uses the WooCommerce order API, so it works with both HPOS and the older posts-based order storage.
+
+= Does it work with the block-based Cart and Checkout? =
+Tracking is added to the order after it is placed, so it works with orders from either Checkout.
+
+= Will it work with my theme? =
+It uses WooCommerce's My Account area and order emails, which every WooCommerce-compatible theme supports, classic or block.
+
+= Does it send data to external services? =
+No. It makes no remote requests and includes no tracking. Everything stays on your site.
 
 == How to Use ==
 
